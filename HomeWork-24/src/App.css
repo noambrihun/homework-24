@@ -1,0 +1,12 @@
+.topbar{
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+  text-align: center; 
+}
+
+.products-container{
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
