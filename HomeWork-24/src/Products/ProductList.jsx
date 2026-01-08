@@ -2,9 +2,7 @@ import React from 'react'
 
 function ProductList({products}) {
   return (
-    <div className="products-category">
-      <h1>Products Category</h1>
-      
+    <div className="products-row">
       {products.map((product) => (
             <div key={product.id} className="product-card">
               <h2>{product.title}</h2>

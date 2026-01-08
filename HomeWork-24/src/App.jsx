@@ -1,4 +1,4 @@
-import react, { useEffect, useState } from 'react'
+import { useEffect, useState ,useMemo} from 'react'
 import ProductFilter from './Products/ProductFilter'
 import ProductList from './Products/ProductList'
 import './App.css'
@@ -22,22 +22,28 @@ console.log(data);
 
   },[data])
 
-  if(!data) {
-    return <div>Loading...</div>
-  }
 
-  const filteredProducts = filter === "all" ? data.products : data.products.filter(product => product.category === filter)
+ const filteredProducts = useMemo(() => {
+  if (!data) return [];
+
+  return filter === "all"
+    ? data.products
+    : data.products.filter(
+        product => product.category === filter
+      );
+}, [data, filter]);
+
 
   return (
-    <>
+    <div className='page'>
     <header className="top-bar">
       <h1>Products Category</h1>
-      <section className="products-container">
+      <div className='filter-row'>
         <ProductFilter setFilter={setFilter} />
         <ProductList products={filteredProducts} />
-      </section>
-    </header>
-    </>
+        </div>
+   </header>
+    </div>
   )
 }
 
