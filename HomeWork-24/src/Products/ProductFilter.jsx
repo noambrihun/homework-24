@@ -1,9 +1,15 @@
-import React from 'react'
+import {useEffect,useRef} from 'react'
 
 function ProductFilter({setFilter}) {
+  const selectRef = useRef(null);
+  useEffect(() => {
+    selectRef.current.focus();
+  }, []); 
   return (
  <div className="products-category">
-        <select onChange={(e) => setFilter(e.target.value)}>    
+        <select
+         ref={selectRef}
+         onChange={(e) => setFilter(e.target.value)}>
             <option value="all">All</option>
             <option value="beauty">Beauty</option>
             <option value="fragrances">Fragrances</option>
